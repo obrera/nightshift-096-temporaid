@@ -1,51 +1,51 @@
-# nightshift-096-temporaid
+# TempoRaid 096
 
-React 19 app with Vite, TypeScript, Tailwind CSS v4, wallet-ui, and Solana Kit.
+TempoRaid is a dark-mode Solana game combat-rotation builder where players arrange timed skill cards on a raid timeline, simulate boss phases, generate first-party JSON/SVG metadata, connect a Solana wallet, and mint the finished rotation as a wallet-signed MPL Core devnet asset.
+
+## Nightshift Metadata
+
+- Build: `096`
+- Product: `TempoRaid`
+- Repository: `nightshift-096-temporaid`
+- Package/service: `temporaid096`
+- Live domain: `https://temporaid096.colmena.dev`
+- Public repo: `https://github.com/obrera/nightshift-096-temporaid`
+- Network: Solana devnet
+- Minting: client-side wallet signed with `@wallet-ui/react`, `@solana/kit`, and `@obrera/mpl-core-kit-lib`
 
 ## Features
 
-- React 19 with Vite 7
-- Solana wallet playground with Wallet Standard support
-- Solana Devnet, Localnet, and Testnet cluster switching
-- Tailwind CSS v4 and `tw-animate-css`
-- TypeScript with strict checking
-- shadcn/ui primitives powered by Base UI and Lucide icons
-- System-aware light and dark theme support with persisted preference
+- Combat timeline builder with hero discipline selection, six timed skill slots, cooldown/resource/phase validation, randomize, and reset.
+- Deterministic raid simulator showing damage, shield, risk, combo windows, and readable event logs.
+- Asset console with live SVG badge, NFT JSON metadata, hosted media/metadata URLs, and MPL Core verifier.
+- Wallet-critical mint flow where the connected wallet is fee payer, owner, and update authority. The server does not mint and no destination wallet is pasted.
+
+## Routes
+
+- `/` - TempoRaid app
+- `/health` - service health
+- `/api/metadata/temporaid.json` - NFT metadata JSON
+- `/media/temporaid.svg` - SVG media
 
 ## Development
 
 ```bash
 bun install
 bun run dev
+bun run lint:fix
+bun run check-types
+bun run build
 ```
 
-Open `http://localhost:5173` to view the app.
-
-## Commands
+Serve the built app and API locally:
 
 ```bash
 bun run build
-bun run ci
-bun run lint
-bun run lint:fix
-bun run preview
-bun run check-types
+PUBLIC_BASE_URL=http://localhost:3000 bun run start
 ```
 
-## Adding Components
-
-Use the shadcn CLI to scaffold more UI primitives:
+Run the local proof mint path:
 
 ```bash
-bunx --bun shadcn@latest add button
-```
-
-Generated components are written to `src/components/ui`.
-
-## Usage
-
-Import components from the `@/components` alias:
-
-```tsx
-import { Button } from '@/components/ui/button'
+PROOF_BASE_URL=http://localhost:3000 bun run proof
 ```

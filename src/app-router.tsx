@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter } from 'react-router'
 
 import type { ShellNotFoundProps } from '@/shell/data-access/shell-not-found-props'
 
@@ -8,7 +8,10 @@ export const appRouter = createBrowserRouter(
   [
     {
       children: [
-        { element: <Navigate replace to="/wallet" />, index: true },
+        {
+          index: true,
+          lazy: () => import('@/temporaid/feature/temporaid-feature'),
+        },
         {
           lazy: () => import('@/about/feature/about-feature'),
           path: 'about',
@@ -22,14 +25,9 @@ export const appRouter = createBrowserRouter(
           loader: (): ShellNotFoundProps => ({
             links: [
               {
-                description: 'Learn what this starter includes and how the wallet playground is organized.',
-                title: 'About',
-                to: '/about',
-              },
-              {
-                description: 'Open the wallet screen if you were looking for connection and signing tools.',
-                title: 'Wallet',
-                to: '/wallet',
+                description: 'Return to the TempoRaid rotation builder and mint console.',
+                title: 'TempoRaid',
+                to: '/',
               },
             ],
           }),
@@ -39,8 +37,8 @@ export const appRouter = createBrowserRouter(
       element: (
         <ShellFeature
           links={[
-            { label: 'Wallet', to: '/wallet' },
-            { label: 'About', to: '/about' },
+            { label: 'TempoRaid', to: '/' },
+            { label: 'Wallet Tools', to: '/wallet' },
           ]}
         />
       ),
